@@ -54,8 +54,14 @@ window.onclick = function (event) {
 const newTaskBtn = document.querySelector(".new-task-btn");
 const taskForm = document.getElementById("task-form");
 const closeTaskForm = document.querySelector("#close-task-form");
+const projectFormContainer = document.querySelector(".project-form-container");
+const taskFormContainer = document.querySelector(".task-form-container");
+
+
 
 newTaskBtn.addEventListener("click", () => {
+    taskFormContainer.reset();
+
     formMode = "add";
     formTitle.textContent = "Add a New Task";
     formSubmitButton.textContent = "Submit";
@@ -74,6 +80,7 @@ const closeProjectForm = document.querySelector("#close-project-form");
 
 
 newProjectBtn.addEventListener("click", () => {
+    projectFormContainer.reset();
     projectForm.showModal();
 })
 
@@ -147,6 +154,19 @@ function openFormModal(todo, project, projectId) {
 
 }
 
+export function highlightActiveProject() {
+    const currentProjectId = getCurrentView().id
+    projects.forEach(project => {
+        const projectButton = document.getElementById(`${project.id}`)
+        if (project.id == currentProjectId) {
+            projectButton.classList.add("active");
+        } else {
+            projectButton.classList.remove("active");
+
+        }
+    })
+}
+
 export function updateDisplay() {
     displayContainer.replaceChildren();
     const nonCompletedTodos = currentProject.todos.filter(todo => todo.completed === false)
@@ -157,6 +177,7 @@ export function updateDisplay() {
         const taskWrapper = document.createElement("div");
         const myCardButton = document.createElement("button");
         taskWrapper.classList = todo.completed ? "task-wrapper completed" : "task-wrapper";
+        taskWrapper.classList.add(todo.priority);
         myCardButton.classList = "card-body"
         
         const checkMarkButton = document.createElement("button")
@@ -183,4 +204,6 @@ export function updateDisplay() {
             openFormModal(todo, currentProject.name, currentProject.id);
         })
     });
+
+    highlightActiveProject();
 }

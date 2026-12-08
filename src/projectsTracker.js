@@ -1,12 +1,13 @@
 // keep track of projects, create new projects, delete projects?
 import { updateProjectInLocalStorage } from "./localStorageTracker.js";
-export const projects = [
-    {
-        id: crypto.randomUUID(),
-        name: "Default",
-        todos: [],
-    }
-];
+import { highlightActiveProject } from "./updateDisplay.js";
+// export const projects = [
+//     {
+//         id: crypto.randomUUID(),
+//         name: "Default",
+//         todos: [],
+//     }
+// ];
 
 class Project {
     constructor(projectName) {
@@ -15,6 +16,8 @@ class Project {
         this.id = crypto.randomUUID()
     }
 }
+
+export const projects = [new Project("Default")];
 
 
 function addProjectToList(e) {
@@ -54,7 +57,7 @@ projectFormContainer.addEventListener("submit", (e) => {
     e.preventDefault();
     addProjectToList(e);
     addProjectToNavBar();
-    projectFormContainer.reset();
     projectForm.close();
+    highlightActiveProject();
 
 })

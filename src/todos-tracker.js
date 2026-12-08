@@ -4,7 +4,7 @@ import { getCurrentView } from "./updateDisplay.js";
 import { updateProjectInLocalStorage } from "./localStorageTracker.js";
 import { getCurrentFormMode } from "./updateDisplay.js";
 
-class toDo {
+class Todo {
     constructor(title, description, dueDate, priority) {
         this.title = title;
         this.description = description;
@@ -16,9 +16,8 @@ class toDo {
 };
 
 function addToDoToProject(title, description, dueDate, priority, project) {
-    const toDoItem = new toDo(title, description, dueDate, priority);
-    const respectiveProject = projects.find(item => item.id === project.id);
-    respectiveProject.todos.push(toDoItem)
+    const toDoItem = new Todo(title, description, dueDate, priority);
+    project.todos.push(toDoItem)
 }
 
 const taskFormContainer = document.querySelector(".task-form-container");
@@ -26,38 +25,24 @@ const taskForm = document.getElementById("task-form");
 const taskCard = document.getElementById("task-card")
 
 taskFormContainer.addEventListener("submit", (e) => {
-    if (getCurrentFormMode() == "add") {
-        e.preventDefault();
-        const data = new FormData(e.target);
-        const entries = Object.fromEntries(data.entries());
-        const objWithIdIndex = projects.findIndex((obj) => obj.id === entries["project-list"]);
+    e.preventDefault();
 
+    const data = new FormData(e.target);
+    const entries = Object.fromEntries(data.entries());
+    const project = projects.find(obj => obj.id === entries["project-list"]);
+    if (getCurrentFormMode() === "add") {
 
-        addToDoToProject(entries.title, entries.description, entries.dueDate, entries.priority, projects[objWithIdIndex]);
+        addToDoToProject(entries.title, entries.description, entries.dueDate, entries.priority, project);
         
-
-        if (getCurrentView() == projects[objWithIdIndex]) {
+        if (getCurrentView() === project) {
             updateDisplay();
         }
-        updateProjectInLocalStorage(projects);
-        taskFormContainer.reset();
-        taskForm.close();
-    }
-
-    if (getCurrentFormMode() == "edit") {
-        e.preventDefault();
+    } else if (getCurrentFormMode() === "edit") {
 
         const todo = getCurrentTodo();
 
-
-        const data = new FormData(e.target);
-        const entries = Object.fromEntries(data.entries());
-        const objWithIdIndex = projects.findIndex((obj) => obj.id === entries["project-list"]);
-
-
         if (entries["project-list"] !== getCurrentView().id) {
-            const projectDestination = projects[objWithIdIndex]
-            projectDestination.todos.push(todo)
+            project.todos.push(todo)
             removeObjectWithId(getCurrentView(), todo.id);
 
 
@@ -68,17 +53,17 @@ taskFormContainer.addEventListener("submit", (e) => {
         todo.priority = entries.priority;
 
         updateDisplay();
-        updateProjectInLocalStorage(projects);
-        taskForm.close();
     }
+    updateProjectInLocalStorage(projects);
+    taskForm.close();
+
 })
 
 export function removeObjectWithId(currProject, id) {
-    const project = projects.find(item => item == currProject);
 
-    const objWithIdIndex = project.todos.findIndex((item) => item.id === id);
+    const objWithIdIndex = currProject.todos.findIndex((item) => item.id === id);
     if (objWithIdIndex !== -1) {
-        project.todos.splice(objWithIdIndex, 1);
+        currProject.todos.splice(objWithIdIndex, 1);
     }
     taskCard.close();
 }

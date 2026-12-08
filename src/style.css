@@ -1,6 +1,14 @@
-/* =========================
-   General
-========================= */
+/* General styles */
+:root {
+    --background: #f4f6f8;
+    --surface: #ffffff;
+    --text: #243247;
+    --muted: #64748b;
+    --border: #dce3eb;
+    --accent: #275dad;
+    --accent-light: #eaf1fc;
+    --success: #21834a;
+}
 
 * {
     box-sizing: border-box;
@@ -8,235 +16,355 @@
 
 body {
     margin: 0;
+    min-height: 100vh;
     font-family: system-ui, sans-serif;
-    background-color: #f8fafc;
-    color: #1e293b;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+button,
+input,
+select {
+    font: inherit;
 }
 
 button {
-    font-family: inherit;
     cursor: pointer;
 }
 
 button:focus-visible,
-.dropdown-content a:focus-visible {
-    outline: 2px solid #2563eb;
-    outline-offset: 4px;
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
 }
 
+/* Header and project navigation */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 24px;
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
 
-/* =========================
-   Dropdown
-========================= */
+.header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+}
 
+nav {
+    display: flex;
+    flex: 1 1 200px;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+nav button {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 9px 14px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+nav button:hover,
+nav button.active {
+    background-color: var(--accent-light);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Create task/project dropdown */
 .dropdown {
     position: relative;
-    display: inline-block;
+    margin-left: auto;
 }
 
 .dropbtn {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 8px;
-    padding: 12px 16px;
-    background-color: #2563eb;
+    padding: 10px 14px;
+    background-color: var(--accent);
     color: white;
     border: none;
     border-radius: 8px;
-    font-size: 16px;
-    transition: background-color 0.2s ease;
 }
 
-.dropbtn:hover {
-    background-color: #1d4ed8;
+.dropbtn img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+    /* Keep the button itself as the click target, not its icons. */
+    pointer-events: none;
+}
+
+.dropbtn:hover,
+#task-form-btn:hover,
+.project-form-container button:hover {
+    background-color: #1d4788;
 }
 
 .dropdown-content {
     display: none;
     position: absolute;
-    min-width: 180px;
+    right: 0;
+    top: 100%;
+    width: 190px;
     margin-top: 8px;
     padding: 6px;
-    background-color: white;
-    border: 1px solid #e2e8f0;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
-    z-index: 10;
-}
-
-.dropdown-content a,
-.dropdown-content button {
-    display: block;
-    width: 100%;
-    padding: 10px 12px;
-    background: none;
-    color: #334155;
-    border: none;
-    border-radius: 6px;
-    text-align: left;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.dropdown-content a:hover,
-.dropdown-content button:hover {
-    background-color: #f1f5f9;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.10);
+    z-index: 1;
 }
 
 .dropdown-content.show {
     display: block;
 }
 
+.dropdown-content button {
+    width: 100%;
+    padding: 10px 12px;
+    text-align: left;
+    color: var(--text);
+    background: none;
+    border: none;
+    border-radius: 6px;
+}
 
-/* =========================
-   Task Container
-========================= */
+.dropdown-content button:hover {
+    background-color: var(--accent-light);
+}
 
+/* Task list and cards */
 .display-tasks-container {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding: 24px;
     width: 100%;
-    max-width: 800px;
-    margin: 0 auto;
+    max-width: 850px;
+    margin: 20px auto;
+    padding: 16px;
 }
-
-
-/* =========================
-   Task Wrapper
-========================= */
 
 .task-wrapper {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
+    padding: 10px 14px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
 }
 
-
-/* =========================
-   Task Card
-========================= */
+.task-wrapper:hover {
+    border-color: #a6b5c8;
+}
 
 .card-body {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
     flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
     min-width: 0;
-    min-height: 76px;
-    gap: 6px;
-    padding: 16px 20px;
+    padding: 12px 4px;
     text-align: left;
-    background-color: white;
-    color: #1e293b;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
-    transition: background-color 0.2s ease,
-        border-color 0.2s ease;
-}
-
-.card-body:hover {
-    background-color: #f1f5f9;
-    border-color: #94a3b8;
+    color: var(--text);
+    background: none;
+    border: none;
+    border-radius: 6px;
 }
 
 .card-body h5 {
     margin: 0;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 1rem;
     overflow-wrap: anywhere;
+    max-width: 100%;
 }
 
 .card-body h5:last-child {
-    font-size: 13px;
-    font-weight: 400;
-    color: #64748b;
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: var(--muted);
 }
 
+.card-body:hover h5:first-child {
+    color: var(--accent);
+}
 
-/* =========================
-   Checkmark Button
-========================= */
+/* Optional priority accents */
+.task-wrapper.low {
+    border-left: 4px solid #21834a;
+}
 
+.task-wrapper.medium {
+    border-left: 4px solid #b7791f;
+}
+
+.task-wrapper.high {
+    border-left: 4px solid #c24141;
+}
+
+/* Completion button and completed tasks */
 .checkmark {
-    appearance: none;
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
+    width: 28px;
+    height: 28px;
     padding: 0;
     border: 2px solid #94a3b8;
     border-radius: 50%;
     background-color: transparent;
-    transition: background-color 0.2s ease,
-        border-color 0.2s ease;
 }
 
 .checkmark:hover {
-    border-color: #16a34a;
-    background-color: #dcfce7;
+    border-color: var(--success);
+    background-color: #e5f5eb;
 }
 
-
-/* =========================
-   Completed Tasks
-========================= */
+.task-wrapper.completed {
+    background-color: #eaf0ec;
+    border-color: #d5e2d9;
+}
 
 .task-wrapper.completed .checkmark {
-    background-color: #16a34a;
-    border-color: #16a34a;
+    background-color: var(--success);
+    border-color: var(--success);
 }
 
 .task-wrapper.completed .checkmark::after {
-    content: "";
-    width: 6px;
-    height: 11px;
-    border: solid white;
-    border-width: 0 2px 2px 0;
-    transform: translateY(-1px) rotate(45deg);
+    content: "✓";
+    color: white;
+    font-weight: bold;
 }
 
-.task-wrapper.completed .card-body {
-    background-color: #f1f5f9;
-    opacity: 0.65;
-}
-
-.task-wrapper.completed .card-body h5 {
+.task-wrapper.completed h5 {
+    color: #52645a;
     text-decoration: line-through;
 }
 
-
-/* =========================
-   Card Popup
-========================= */
-
-.card-popup {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 1000;
+/* Dialogs and forms */
+dialog {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100% - 32px);
+    padding: 24px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+    overflow: auto;
 }
 
+dialog::backdrop {
+    background-color: rgba(25, 38, 55, 0.45);
+}
 
-/* =========================
-   Responsive Layout
-========================= */
+dialog h1 {
+    margin: 0 0 18px;
+    font-size: 1.4rem;
+    overflow-wrap: anywhere;
+}
 
-@media (max-width: 480px) {
-    .display-tasks-container {
-        padding: 16px;
-    }
+.task-form-container,
+.project-form-container {
+    display: grid;
+    gap: 10px;
+}
 
-    .task-wrapper {
-        gap: 10px;
-    }
+form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
 
-    .card-body {
-        padding: 12px 16px;
-    }
+form input,
+form select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    margin-bottom: 6px;
+    color: var(--text);
+    background-color: var(--surface);
+    border: 1px solid #b9c5d3;
+    border-radius: 7px;
+}
+
+dialog button {
+    padding: 10px 14px;
+    color: var(--text);
+    background-color: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+dialog button:hover {
+    background-color: var(--accent-light);
+}
+
+#task-form-btn,
+.project-form-container button,
+#task-card .edit-task-btn {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+#close-task-form,
+#close-project-form {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Task details modal */
+#task-card h1:first-child {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+}
+
+#task-card h1,
+#task-card h2,
+#task-card h3,
+#task-card p {
+    overflow-wrap: anywhere;
+}
+
+#task-card h1:not(:first-child),
+#task-card h2,
+#task-card h3,
+#task-card p {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    font-weight: normal;
+    line-height: 1.5;
+}
+
+#task-card button {
+    margin: 8px 8px 0 0;
+}
+
+#task-card .delete-task-btn {
+    color: #a52d2d;
+    border-color: #e7bcbc;
+}
+
+#task-card .delete-task-btn:hover {
+    background-color: #fce9e9;
+}
+
+#task-card .edit-task-btn:hover {
+    background-color: #1d4788;
 }

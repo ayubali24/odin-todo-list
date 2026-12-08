@@ -5,14 +5,13 @@ export function updateProjectInLocalStorage(projects) {
 }
 
 export function getData() {
-    const projectsInLocalStroage = JSON.parse(localStorage.getItem("Projects"));
-    if (projectsInLocalStroage == undefined) {
+    const projectsInLocalStorage = JSON.parse(localStorage.getItem("Projects"));
+    if (projectsInLocalStorage === null) {
         return;
     }
 
-    projects.pop();
-    projectsInLocalStroage.forEach((project) => {
-        projects.push(project);
-    })
+    projects.length = 0;
+    projects.push(...projectsInLocalStorage)
+
 }
 
