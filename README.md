@@ -1,5 +1,9 @@
 # To-Do List
 
+## Live Demo
+
+[View the live application](https://ayubali24.github.io/odin-todo-list/)
+
 A browser-based task manager built as part of [The Odin Project](https://www.theodinproject.com/lessons/javascript-todo-list)'s Full Stack JavaScript curriculum. The project focuses on modular JavaScript, DOM manipulation, application state, and persistent browser storage.
 
 ## Features
