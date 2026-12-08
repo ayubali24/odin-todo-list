@@ -1,73 +1,242 @@
-/* Dropdown Button */
-.dropbtn {
-    background-color: #3498DB;
-    color: white;
-    padding: 16px;
-    font-size: 16px;
-    border: none;
+/* =========================
+   General
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+}
+
+button {
+    font-family: inherit;
     cursor: pointer;
 }
 
-/* Dropdown button on hover & focus */
-.dropbtn:hover,
-.dropbtn:focus {
-    background-color: #2980B9;
+button:focus-visible,
+.dropdown-content a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
 }
 
-/* The container <div> - needed to position the dropdown content */
+
+/* =========================
+   Dropdown
+========================= */
+
 .dropdown {
     position: relative;
     display: inline-block;
 }
 
-/* Dropdown Content (Hidden by Default) */
+.dropbtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: background-color 0.2s ease;
+}
+
+.dropbtn:hover {
+    background-color: #1d4ed8;
+}
+
 .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #f1f1f1;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-    z-index: 1;
+    min-width: 180px;
+    margin-top: 8px;
+    padding: 6px;
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    z-index: 10;
 }
 
-/* Links inside the dropdown */
-.dropdown-content a {
-    color: black;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-}
-
-/* Change color of dropdown links on hover */
-.dropdown-content a:hover {
-    background-color: #ddd;
-}
-
-/* Show the dropdown menu (use JS to add this class to the .dropdown-content container when the user clicks on the dropdown button) */
-.show {
-    display: block;
-}
-
-.display-tasks-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 1.5rem;
-    padding: 1.5rem;
-}
-
-.card-body {
+.dropdown-content a,
+.dropdown-content button {
     display: block;
     width: 100%;
-    font-size: 24px;
-    text-align: center;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-    cursor: pointer;
+    padding: 10px 12px;
+    background: none;
+    color: #334155;
+    border: none;
+    border-radius: 6px;
+    text-align: left;
+    text-decoration: none;
+    font-size: 14px;
 }
+
+.dropdown-content a:hover,
+.dropdown-content button:hover {
+    background-color: #f1f5f9;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+
+/* =========================
+   Task Container
+========================= */
+
+.display-tasks-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+
+/* =========================
+   Task Wrapper
+========================= */
+
+.task-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* =========================
+   Task Card
+========================= */
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+    min-height: 76px;
+    gap: 6px;
+    padding: 16px 20px;
+    text-align: left;
+    background-color: white;
+    color: #1e293b;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.card-body:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+}
+
+.card-body h5 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.card-body h5:last-child {
+    font-size: 13px;
+    font-weight: 400;
+    color: #64748b;
+}
+
+
+/* =========================
+   Checkmark Button
+========================= */
+
+.checkmark {
+    appearance: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 2px solid #94a3b8;
+    border-radius: 50%;
+    background-color: transparent;
+    transition: background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.checkmark:hover {
+    border-color: #16a34a;
+    background-color: #dcfce7;
+}
+
+
+/* =========================
+   Completed Tasks
+========================= */
+
+.task-wrapper.completed .checkmark {
+    background-color: #16a34a;
+    border-color: #16a34a;
+}
+
+.task-wrapper.completed .checkmark::after {
+    content: "";
+    width: 6px;
+    height: 11px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: translateY(-1px) rotate(45deg);
+}
+
+.task-wrapper.completed .card-body {
+    background-color: #f1f5f9;
+    opacity: 0.65;
+}
+
+.task-wrapper.completed .card-body h5 {
+    text-decoration: line-through;
+}
+
+
+/* =========================
+   Card Popup
+========================= */
 
 .card-popup {
     position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1000;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+
+/* =========================
+   Responsive Layout
+========================= */
+
+@media (max-width: 480px) {
+    .display-tasks-container {
+        padding: 16px;
+    }
+
+    .task-wrapper {
+        gap: 10px;
+    }
+
+    .card-body {
+        padding: 12px 16px;
+    }
 }

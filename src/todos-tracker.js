@@ -5,18 +5,18 @@ import { updateProjectInLocalStorage } from "./localStorageTracker.js";
 import { getCurrentFormMode } from "./updateDisplay.js";
 
 class toDo {
-    constructor(title, description, dueDate, priority, prevId) {
+    constructor(title, description, dueDate, priority) {
         this.title = title;
         this.description = description;
         this.dueDate = dueDate;
         this.priority = priority;
         this.id = crypto.randomUUID();
-        this.prevId = prevId;
+        this.completed = false;
     }
 };
 
-function addToDoToProject(title, description, dueDate, priority, project, prevId) {
-    const toDoItem = new toDo(title, description, dueDate, priority, prevId);
+function addToDoToProject(title, description, dueDate, priority, project) {
+    const toDoItem = new toDo(title, description, dueDate, priority);
     const respectiveProject = projects.find(item => item.id === project.id);
     respectiveProject.todos.push(toDoItem)
 }
@@ -32,10 +32,8 @@ taskFormContainer.addEventListener("submit", (e) => {
         const entries = Object.fromEntries(data.entries());
         const objWithIdIndex = projects.findIndex((obj) => obj.id === entries["project-list"]);
 
-        const prevId = document.querySelector("#prevId");
-        prevId.value = projects[objWithIdIndex].id;
 
-        addToDoToProject(entries.title, entries.description, entries.dueDate, entries.priority, projects[objWithIdIndex], projects[objWithIdIndex].id);
+        addToDoToProject(entries.title, entries.description, entries.dueDate, entries.priority, projects[objWithIdIndex]);
         
 
         if (getCurrentView() == projects[objWithIdIndex]) {
@@ -48,37 +46,30 @@ taskFormContainer.addEventListener("submit", (e) => {
 
     if (getCurrentFormMode() == "edit") {
         e.preventDefault();
-        const prevId = getCurrentTodo().prevId;
+
+        const todo = getCurrentTodo();
+
 
         const data = new FormData(e.target);
         const entries = Object.fromEntries(data.entries());
-        entries.prevId = prevId;
         const objWithIdIndex = projects.findIndex((obj) => obj.id === entries["project-list"]);
 
 
-        if (entries["project-list"] == entries.prevId) {
-            const project = projects.find(item => item == getCurrentView());
-            const myTodo = project.todos.find(item => item.id == getCurrentTodo().id);
+        if (entries["project-list"] !== getCurrentView().id) {
+            const projectDestination = projects[objWithIdIndex]
+            projectDestination.todos.push(todo)
+            removeObjectWithId(getCurrentView(), todo.id);
 
-            myTodo.title = entries.title;
-            myTodo.description = entries.description;
-            myTodo.dueDate = entries.dueDate;
-            myTodo.priority = entries.priority;
 
-            updateDisplay();
-            updateProjectInLocalStorage(projects);
-
-            taskForm.close();
-
-        } else {
-            removeObjectWithId(getCurrentView(), getCurrentTodo().id);
-            addToDoToProject(entries.title, entries.description, entries.dueDate, entries.priority, projects[objWithIdIndex], projects[objWithIdIndex].id);
-
-            updateDisplay();
-            updateProjectInLocalStorage(projects);
-
-            taskForm.close();
         }
+        todo.title = entries.title;
+        todo.description = entries.description;
+        todo.dueDate = entries.dueDate;
+        todo.priority = entries.priority;
+
+        updateDisplay();
+        updateProjectInLocalStorage(projects);
+        taskForm.close();
     }
 })
 

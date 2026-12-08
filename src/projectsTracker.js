@@ -48,10 +48,13 @@ export function updateProjectListDrop() {
 }
 
 const projectFormContainer = document.querySelector(".project-form-container");
+const projectForm = document.getElementById("project-form")
 
 projectFormContainer.addEventListener("submit", (e) => {
     e.preventDefault();
     addProjectToList(e);
     addProjectToNavBar();
     projectFormContainer.reset();
+    projectForm.close();
+
 })

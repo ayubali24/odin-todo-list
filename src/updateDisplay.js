@@ -149,18 +149,35 @@ function openFormModal(todo, project, projectId) {
 
 export function updateDisplay() {
     displayContainer.replaceChildren();
-    currentProject.todos.forEach(todo => {
-        const myCardButton = document.createElement("button");
-        myCardButton.classList = "card-body"
+    const nonCompletedTodos = currentProject.todos.filter(todo => todo.completed === false)
+    const completedTodos = currentProject.todos.filter(todo => todo.completed === true)
+    const combinedTodosList = [...nonCompletedTodos, ...completedTodos]
 
+    combinedTodosList.forEach(todo => {
+        const taskWrapper = document.createElement("div");
+        const myCardButton = document.createElement("button");
+        taskWrapper.classList = todo.completed ? "task-wrapper completed" : "task-wrapper";
+        myCardButton.classList = "card-body"
+        
+        const checkMarkButton = document.createElement("button")
+        checkMarkButton.classList = "checkmark"
+       
         const title = document.createElement("h5");
         const dueDate = document.createElement("h5");
-        title.textContent = todo.title;
-        dueDate.textContent = todo.dueDate;
+        title.textContent = "Title: " + todo.title;
+        dueDate.textContent = "Due Date: " + todo.dueDate;
         myCardButton.append(title, dueDate);
+        taskWrapper.append(checkMarkButton, myCardButton)
         
 
-        displayContainer.append(myCardButton);
+        displayContainer.append(taskWrapper);
+
+        checkMarkButton.addEventListener("click", () => {
+            todo.completed = !todo.completed;
+            updateDisplay();
+            updateProjectInLocalStorage(projects);
+        })
+        
 
         myCardButton.addEventListener("click", () => {
             openFormModal(todo, currentProject.name, currentProject.id);
